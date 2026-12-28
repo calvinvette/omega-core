@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant K as Kafka
+    participant P as Progress consumer
+    participant DB as PostgreSQL
+    participant H as Hub
+    participant C as Channel
+    K->>P: Failure and source ID
+    P->>DB: Record unique failure
+    DB-->>P: Durable write
+    P-->>K: Commit offset
+    H->>DB: Check delivery grants
+    H->>C: Send alert by ID
+    alt Receipt available
+        H->>DB: Store receipt
+    else Acceptance uncertain
+        H->>DB: Mark for reconciliation
+    end
+    K->>P: Replay same attempt
+    P->>DB: Reuse prior receipt

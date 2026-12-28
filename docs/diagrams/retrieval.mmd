@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant I as Ingestion
+    participant V as Retrieval index
+    participant Q as Query handler
+    participant P as Policy
+    participant M as Model
+    I->>V: Versioned chunks and source references
+    Q->>P: Resolve permitted resources
+    P-->>Q: Current access scope
+    Q->>V: Find candidates within scope
+    V-->>Q: Ranked references
+    Q->>P: Recheck access to selected revisions
+    alt Authorized context remains
+        Q->>M: Permitted context and model version
+        M-->>Q: Answer linked to source revisions
+    else Access denied
+        Q-->>Q: Omit protected content and citations
+    end

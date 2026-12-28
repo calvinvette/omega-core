@@ -1,0 +1,17 @@
+flowchart TB
+    schema[Versioned API and event schemas] --> clients[Generated clients]
+    schema --> services[Service handlers]
+    services --> registry[Registry and leases]
+    services --> links[Link resolver]
+    services --> run[Progress and Hub]
+    services --> data[Ingestion and retrieval]
+    services --> share[Sharing and licensing]
+    links --> registry
+    data --> model[Model versions]
+    registry --> checks[Policy decisions]
+    links --> checks
+    run --> checks
+    data --> checks
+    share --> checks
+    classDef gate fill:#d6f1ef,stroke:#08776c,color:#102d32
+    class checks gate

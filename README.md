@@ -8,4 +8,6 @@ Shared services for [Omega Platform](https://github.com/calvinvette/omega-platfo
 - [Build plan](docs/superpowers/plans/2026-12-20-omega-core.md) starts with contract tests and workspace isolation.
 - [Shared event and link examples](https://github.com/calvinvette/omega-platform/blob/main/docs/specs/spec-omega-platform/contracts.md) define the cross-project test cases.
 
+[Code atlas](docs/CODE_ATLAS.md) · [Developer quickstart](docs/QUICKSTART-DEVELOPER.md) · [Progress](PROGRESS.md) · [Changelog](CHANGELOG.md)
+
 [MIT license](LICENSE)

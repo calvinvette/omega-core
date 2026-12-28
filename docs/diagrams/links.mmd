@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant A as Source solution
+    participant C as Core links
+    participant P as Policy and registry
+    participant B as Target solution
+    A->>C: Request related view for current principal
+    C->>P: Verify workspace, source and target grants
+    P-->>C: Approved action and revision
+    C-->>A: Short-lived opaque reference
+    A->>B: Open with reference
+    B->>C: Redeem as current principal
+    C->>P: Recheck binding, grants and availability
+    alt Current and permitted
+        C-->>B: Authorized reference for local lookup
+    else Expired, revoked or missing
+        C-->>B: Unavailable without identifying metadata
+    end

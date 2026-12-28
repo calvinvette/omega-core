@@ -1,0 +1,14 @@
+flowchart TB
+    UI[HostUI and CLI] -->|Authenticated request| API[Core API]
+    IdP[Identity provider] -->|Issuer and subject| API
+    Sol[Approved solutions] -->|Registrations and events| API
+    API --> Policy[Workspace policy]
+    API -->|State and outbox| PG[(PostgreSQL)]
+    PG --> Relay[Outbox relay]
+    Relay --> Bus[Kafka]
+    Bus --> Proj[Progress projections]
+    Bus --> Hub[Notifications Hub]
+    Proj --> PG
+    Hub -->|Minimal alerts| Channels[Enabled channels]
+    classDef inputs fill:#e4f3ed,stroke:#22796b,color:#153632
+    class UI,IdP,Sol inputs

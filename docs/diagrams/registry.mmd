@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant S as Solution replica
+    participant R as Registry
+    participant D as PostgreSQL
+    participant C as Client
+    S->>R: Register approved digest and generation
+    R->>D: Validate grant, lease and event ID
+    alt Fresh registration
+        R->>D: Commit lease, revision and outbox
+        R-->>S: Receipt and renewal deadline
+    else Duplicate request
+        R-->>S: Return original receipt
+    else Stale generation or conflicting event
+        R-->>S: Reject without activation
+    end
+    C->>R: Request authorized workspace snapshot
+    R->>D: Check grants and active leases
+    R-->>C: Compatible actions and revision

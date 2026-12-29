@@ -29,6 +29,24 @@
         "sst-dev.opencode",
         "ms-python.python"
       ],
+      "mcp": {
+        "servers": {
+          "gortex": {
+            "type": "stdio",
+            "command": "/usr/local/bin/omega-mcp",
+            "args": [
+              "gortex"
+            ]
+          },
+          "hindsight": {
+            "type": "stdio",
+            "command": "/usr/local/bin/omega-mcp",
+            "args": [
+              "hindsight"
+            ]
+          }
+        }
+      },
       "settings": {
         "github.copilot.enable": {
           "*": false

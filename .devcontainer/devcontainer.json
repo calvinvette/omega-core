@@ -1,0 +1,40 @@
+{
+  "name": "omega-core",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "init": true,
+  "mounts": [
+    "source=omega-${devcontainerId}-state,target=/home/vscode/.omega,type=volume"
+  ],
+  "remoteEnv": {
+    "OMEGA_LLM_URL": "${localEnv:OMEGA_LLM_URL}",
+    "OMEGA_LLM_MODEL": "${localEnv:OMEGA_LLM_MODEL}",
+    "OMEGA_LLM_CONTEXT": "${localEnv:OMEGA_LLM_CONTEXT}",
+    "OMEGA_LLM_ISSUER": "${localEnv:OMEGA_LLM_ISSUER}"
+  },
+  "postCreateCommand": [
+    "omega-init"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "openai.chatgpt",
+        "anthropic.claude-code",
+        "sst-dev.opencode",
+        "ms-python.python"
+      ],
+      "settings": {
+        "github.copilot.enable": {
+          "*": false
+        },
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
